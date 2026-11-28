@@ -87,3 +87,11 @@ $with
 		// gnomes dying of old age should not occupy the hospital
 		if {$at_Hi<0.97&&$is_old<3&&[sparetime_ill_check]} {
 $end
+
+$start
+$before
+		set eat_check0 [sparetime_eat_check]
+$put
+		sparetime_ill_validate
+
+$end
