@@ -5,7 +5,7 @@ The format is based on [Keep a Changelog](http://keepachangelog.com/en/1.0.0/).
 
 ## [Unreleased]
 ### Fixed
-- bugfix: many buildings (most sparetime buildings, farm, school, dojo, guardhouse, hospital) had no collision after being unpacked from a box since v1.6 (thanks to saibantes for reporting) #34
+- bugfix: boxes have no collision anymore, no matter if they were built before or not; unpacked buildings get the collision they had before (since v1.6 many buildings, e.g. most sparetime buildings, farm, school, hospital, had no collision after being unpacked) (thanks to saibantes for reporting) #34
 
 ## [v1.6] - 2026-11-28
 ### Added
