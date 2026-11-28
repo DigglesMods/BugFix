@@ -74,27 +74,20 @@ $start
 $replace
 		if {[set sparetime_seat [prod_guest guestfree $hospital]]!=-1} {
 $with
-		// BugFix #5: do not walk into a hospital that is switched off or does not heal
-		if {[get_prod_enabled $hospital] && [get_prod_slot_cnt $hospital _Heilen] != 0 && [set sparetime_seat [prod_guest guestfree $hospital]]!=-1} {
-$end
-$start
-$replace
-			if {[get_prod_slot_cnt $hospital _Heilen] != 0} {
-$with
-			// BugFix #5: a switched off hospital does not heal
-			if {[get_prod_slot_cnt $hospital _Heilen] != 0 && [get_prod_enabled $hospital]} {
+		// BugFix #5: do not walk into a hospital that does not heal (switched off)
+		if {[get_prod_slot_cnt $hospital _Heilen] != 0 && [set sparetime_seat [prod_guest guestfree $hospital]]!=-1} {
 $end
 $start
 $before
 proc sparetime_random {} {
 $put
-// BugFix #5: leave the hospital if it was removed, packed, switched off or healing was disabled
+// BugFix #5: leave the hospital if it was removed, packed or switched off (no healing order)
 proc sparetime_ill_validate {} {
 	global sparetime_current_place sparetime_current_place_ref current_occupation
 	if {$sparetime_current_place != "Krankenhaus"} {return}
 	set hospital $sparetime_current_place_ref
 	if {[obj_valid $hospital]} {
-		if {![get_boxed $hospital] && [get_prod_enabled $hospital] && [get_prod_slot_cnt $hospital _Heilen] != 0} {return}
+		if {![get_boxed $hospital] && [get_prod_slot_cnt $hospital _Heilen] != 0} {return}
 	}
 	log "[get_objname this] leaves hospital $hospital (removed, packed or switched off)"
 	sparetime_ill_end
