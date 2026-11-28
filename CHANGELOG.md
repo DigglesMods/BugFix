@@ -21,7 +21,7 @@ The format is based on [Keep a Changelog](http://keepachangelog.com/en/1.0.0/).
 - bugfix: packed buildings that were built before could block placing buildings in the floor above a warehouse (thanks to saibantes for reporting) #34
 - bugfix: gnomes dying of old age no longer go to (and occupy) the hospital during their sparetime (thanks to saibantes for reporting) #20
 - bugfix: sick gnomes kept waiting at a hospital that was switched off, packed or removed, or whose healing was disabled; after removing the hospital they got stuck forever (also in savegames, which are repaired on load) (thanks to Landvogt90 for reporting) #5
-- bugfix: a waiting gnome leaving the hospital no longer aborts the treatment of the current patient #5
+- bugfix: a waiting gnome leaving the hospital no longer aborts the treatment of the current patient (thanks to Landvogt90 for reporting) #5
 
 ## [v1.5] - 2024-08-25
 ### Added
