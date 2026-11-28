@@ -3,6 +3,10 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](http://keepachangelog.com/en/1.0.0/).
 
+## [Unreleased]
+### Fixed
+- bugfix: many buildings (most sparetime buildings, farm, school, dojo, guardhouse, hospital) had no collision after being unpacked from a box since v1.6 (thanks to saibantes for reporting) #34
+
 ## [v1.6] - 2026-11-28
 ### Added
 - bugfix: when the floor is already cluttered with stuff, gnomes might fail to lay down an item they just produced (ported from the RevisedPlanner mod, thanks to saibantes) #26
