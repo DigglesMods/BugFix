@@ -5,7 +5,7 @@ The format is based on [Keep a Changelog](http://keepachangelog.com/en/1.0.0/).
 
 ## [Unreleased]
 ### Fixed
-- bugfix: packed boxes kept the model of the construction site, so a stored box (e.g. an industrial kitchen that was built before) could block building in the floor above a warehouse; packing now sets the box model (boxes that are already affected: build them up and pack them again); new boxes also get the box model, new boxes of buildings collision 1 like packed ones (thanks to saibantes for the analysis) #34
+- bugfix: replaces the fix of v1.6 for stored boxes blocking building in the floor above a warehouse (it turned the collision of boxes off, so many buildings, e.g. most sparetime buildings, had no collision after being unpacked). The real cause: packed boxes kept the (invisible) model of the construction site and their collision used it. Packing now sets the box model (boxes that are already affected: build them up and pack them again); new boxes also get the box model, new boxes of buildings collision 1 like packed ones (thanks to saibantes) #34
 
 ## [v1.6] - 2026-11-28
 ### Added
