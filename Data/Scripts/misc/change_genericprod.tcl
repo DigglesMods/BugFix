@@ -16,7 +16,7 @@ $with
 		for {set index 0} {$index<16} {incr index} { free_particlesource this $index }
 		set_boxed this 1
 		// BugFix #34: set the box model. Otherwise the box keeps the model of the construction site.
-		// It isn't visible, but the collision uses it (e.g. in a warehouse or after loading), so a box
+		// It isn't visible, but the collision uses it, so e.g. a box
 		// in the top shelf of a warehouse can block building in the floor above.
 		// Building it up sets the building models again (set_buildupanim), but not for Abfluss
 		// (model only set in obj_init, smaller than the box anyway).
