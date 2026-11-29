@@ -5,7 +5,7 @@ The format is based on [Keep a Changelog](http://keepachangelog.com/en/1.0.0/).
 
 ## [Unreleased]
 ### Fixed
-- bugfix: boxes have no collision anymore, no matter if they were built before or not; unpacked buildings get the collision they had before (since v1.6 many buildings, e.g. most sparetime buildings, farm, school, hospital, had no collision after being unpacked) (thanks to saibantes for reporting) #34
+- bugfix: packed boxes kept the model of the construction site, so a stored box (e.g. an industrial kitchen that was built before) could block building in the floor above a warehouse; packing now sets the box model (boxes that are already affected: build them up and pack them again); new boxes also get the box model, new boxes of buildings collision 1 like packed ones (thanks to saibantes for the analysis) #34
 
 ## [v1.6] - 2026-11-28
 ### Added
