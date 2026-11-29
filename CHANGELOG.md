@@ -3,6 +3,10 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](http://keepachangelog.com/en/1.0.0/).
 
+## [Unreleased]
+### Fixed
+- bugfix: replaces the fix of v1.6 for stored boxes blocking building in the floor above a warehouse (it turned the collision of boxes off, so many buildings, e.g. most sparetime buildings, had no collision after being unpacked). The real cause: packed boxes kept the (invisible) model of the construction site and their collision used it. Packing now sets the box model (boxes that are already affected: build them up and pack them again); new boxes also get the box model, new boxes of buildings collision 1 like packed ones (thanks to saibantes) #34
+
 ## [v1.6] - 2026-11-28
 ### Added
 - bugfix: when the floor is already cluttered with stuff, gnomes might fail to lay down an item they just produced (ported from the RevisedPlanner mod, thanks to saibantes) #26
