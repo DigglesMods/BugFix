@@ -3,6 +3,10 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](http://keepachangelog.com/en/1.0.0/).
 
+## [Unreleased]
+### Compatibility
+- Needs DigglesModManager 1.0 or later. The config.json declares it (`modManagerVersion`), DigglesModManager 1.5 or later checks it.
+
 ## [v1.6.1] - 2026-11-29
 ### Fixed
 - bugfix: replaces the fix of v1.6 for stored boxes blocking building in the floor above a warehouse (it turned the collision of boxes off, so many buildings, e.g. most sparetime buildings, had no collision after being unpacked). The real cause: packed boxes kept the (invisible) model of the construction site and their collision used it. Packing now sets the box model (boxes that are already affected: build them up and pack them again); new boxes also get the box model, new boxes of buildings collision 1 like packed ones (thanks to saibantes) #34
