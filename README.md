@@ -36,4 +36,4 @@ Found a bug in the game? Please open an [issue](https://github.com/DigglesMods/B
 
 ## Credits
 Thanks to everyone who helped with fixes, bug reports and translations: saibantes, Landvogt90, NanitOne, tomscorer,
-Saguro and Stritch.
+Saguro, Stritch and soutrain.

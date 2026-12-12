@@ -26,23 +26,23 @@ $with
 $end
 $start
 $replace
-	def_event evt_timer_init
+	handle_event evt_timer_init {
+		if {[get_boxed this] == 0} {
 $with
-	// BugFix #34: new boxes get the box model too (obj_init of the class sets the building model, see packtobox),
-	// and new boxes of buildings the collision a packed building has (some classes set it only in init)
-	def_event evt_bugfix_newbox
-	handle_event evt_bugfix_newbox {
-		if {[get_boxed this]} {
-			if {[get_objclass this] != "Abfluss"} {
-				set_anim this kiste.standard 0 0
+	handle_event evt_timer_init {
+		// BugFix #34: new boxes get the box model too (obj_init of the class sets the building model, see packtobox),
+		// and new boxes of buildings the collision a packed building has (some classes set it only in init).
+		// Sent by genericprod with -text1 bugfix_newbox. BugFix #52: no own event, the engine has only 128 event names.
+		if {[event_get this -text1] == "bugfix_newbox"} {
+			if {[get_boxed this]} {
+				if {[get_objclass this] != "Abfluss"} {
+					set_anim this kiste.standard 0 0
+				}
+				if {[lsearch {production energy} [get_objtype this]] != -1} {
+					set_collision this 1
+				}
 			}
-			if {[lsearch {production energy} [get_objtype this]] != -1} {
-				set_collision this 1
-			}
-		}
-	}
-
-	def_event evt_timer_init
+		} elseif {[get_boxed this] == 0} {
 $end
 $start
 $replace
@@ -52,5 +52,5 @@ $with
 	set_buildupstate this 1
 #	set_collision this 1
 	// BugFix #34: after obj_init of the class and its delayed inits
-	timer_event this evt_bugfix_newbox -attime [expr {[gettime]+2}]
+	timer_event this evt_timer_init -text1 bugfix_newbox -attime [expr {[gettime]+2}]
 $end
