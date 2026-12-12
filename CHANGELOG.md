@@ -3,7 +3,7 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](http://keepachangelog.com/en/1.0.0/).
 
-## [Unreleased]
+## [v1.6.2] - 2026-12-12
 ### Fixed
 - bugfix: babies did not work anymore (no name, not listed, did not grow up) when BugFix v1.6.1 was used together with other mods that add events, e.g. ProductionStatistics and Recycling. The game has room for only 128 event names, the vanilla scripts already use 125, and v1.6.1 added one for new boxes. BugFix uses an existing event for it now (thanks to soutrain for reporting) #52
 ### Compatibility
